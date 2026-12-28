@@ -1,0 +1,16 @@
+name: Fast-forward
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  fast-forward:
+    if: github.event.review.state == 'approved' && github.event.review.body == '/ff'
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    uses: enterprise-r/.github/.github/workflows/fast-forward.yml@main
